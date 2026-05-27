@@ -40,13 +40,26 @@ echo [*] Instalando dependencias...
 call venv\Scripts\activate.bat
 python -m pip install --upgrade pip
 pip install -r requirements.txt
+pip install pyinstaller
 
 echo.
-echo =============================================
-echo [OK] INSTALACAO CONCLUIDA!
-echo =============================================
+echo [*] Gerando executavel GoParts-Comunidade.exe ...
+pyinstaller build_windows.spec --clean --noconfirm
 echo.
-echo Para usar o scraper:
-echo   Execute: iniciar.bat
+
+if exist "dist\GoParts-Comunidade.exe" (
+    echo =============================================
+    echo [OK] EXECUTAVEL GERADO COM SUCESSO!
+    echo =============================================
+    echo.
+    echo Arquivo: dist\GoParts-Comunidade.exe
+    echo Copie o .exe para qualquer pasta e execute!
+) else (
+    echo =============================================
+    echo [OK] INSTALACAO CONCLUIDA ^(sem .exe^)
+    echo =============================================
+    echo Para usar o scraper:
+    echo   Execute: iniciar.bat
+)
 echo.
 pause

@@ -28,6 +28,9 @@ Thumbs.db
 # Output
 output/
 
+# Credenciais Firebase (NUNCA commitar)
+pocrenaultnova.json
+
 # Debug HTML
 debug_*.html
 
